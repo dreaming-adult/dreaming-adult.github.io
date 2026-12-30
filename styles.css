@@ -4,11 +4,11 @@
    ========================================================================== */
 
 :root {
-  --bg: #FAF8F4;
-  --bg-warm: #F4F0E8;
+  --bg: #F7F1E7;
+  --bg-warm: #F1E8D9;
   --surface: #FFFFFF;
-  --ink: #1E2A24;
-  --muted: #5B6B62;
+  --ink: #1E3B2F;
+  --muted: #5E665C;
   --forest: #234636;
   --forest-2: #2F5B47;
   --forest-soft: #E2EEE7;
@@ -19,12 +19,13 @@
   --coral-deep: #B4533E;
   --coral-ink: #A94A36;
   --coral-soft: #FBE7E1;
-  --line: #E7E1D6;
+  --line: #E4D9C8;
   --shadow-card: 0 24px 44px -30px rgba(35, 70, 54, 0.42);
-  --font-sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+  --font-sans: "Pretendard", "Pretendard Variable", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
-  --font-display: "MaruBuri", "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo",
+  --font-display: "Noto Serif KR", "MaruBuri", "Nanum Myeongjo", "AppleMyungjo",
     "Batang", "Times New Roman", Georgia, serif;
+  --font-latin: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
   --radius-card: 26px;
 }
 
@@ -116,10 +117,10 @@ ul {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 248, 244, 0.84);
+  background: rgba(247, 241, 231, 0.88);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid rgba(231, 225, 214, 0.8);
+  border-bottom: 1px solid rgba(228, 217, 200, 0.8);
 }
 
 .header-inner {
@@ -205,34 +206,42 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   Hero
+   Hero — 밝은 B안 화사한 포토 카드
+   큰 둥근 모서리(28px) 프레임 + 숲그린 틴트의 가벼운 하단 스크림
    -------------------------------------------------------------------------- */
 
 .hero {
   position: relative;
-  padding: clamp(44px, 7vw, 92px) 0 clamp(56px, 7.5vw, 100px);
+  padding: 0;
   background:
-    radial-gradient(640px 420px at 92% 0%, rgba(125, 184, 218, 0.16), transparent 68%),
-    radial-gradient(520px 380px at 0% 88%, rgba(212, 107, 85, 0.09), transparent 70%),
+    radial-gradient(1100px 620px at 12% 6%, #FEFAF3 0%, rgba(254, 250, 243, 0) 62%),
+    radial-gradient(900px 560px at 92% 96%, #EDE2D1 0%, rgba(237, 226, 209, 0) 60%),
     var(--bg);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+.hero-stage {
+  display: flex;
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
+  justify-content: center;
+  min-height: calc(100svh - 68px);
+  padding: 28px;
 }
 
-.hero-copy > * {
-  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.hero-card {
+  position: relative;
+  width: min(1160px, 100%);
+  height: calc(100svh - 68px - 56px);
+  max-height: 900px;
+  min-height: 560px;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #24382F;
+  box-shadow:
+    0 44px 80px -44px rgba(74, 80, 60, 0.42),
+    0 12px 28px -14px rgba(74, 80, 60, 0.22);
+  animation: rise 0.65s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-
-.hero-copy > *:nth-child(2) { animation-delay: 0.05s; }
-.hero-copy > *:nth-child(3) { animation-delay: 0.1s; }
-.hero-copy > *:nth-child(4) { animation-delay: 0.15s; }
-.hero-copy > *:nth-child(5) { animation-delay: 0.2s; }
-.hero-copy > *:nth-child(6) { animation-delay: 0.25s; }
 
 @keyframes rise {
   from {
@@ -245,88 +254,101 @@ ul {
   }
 }
 
-.eyebrow {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 22px;
-  padding: 7px 15px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  color: var(--forest-2);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
+/* 오름이의 흰 깃털이 맑고 밝게 보이도록 은은한 노출·채도 보정 */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+  filter: brightness(1.06) contrast(1.02) saturate(1.06);
 }
 
-.eyebrow-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 0 0 4px var(--coral-soft);
-  flex-shrink: 0;
+/* 밝은 하단 스크림: 오름이의 얼굴·눈·부리가 있는 위쪽 35%는 완전히 맑게 두고,
+   글씨가 시작되는 아래쪽에서만 숲그린 틴트로 차오릅니다 */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(22, 42, 34, 0.73) 0%,
+      rgba(22, 42, 34, 0.70) 22%,
+      rgba(22, 42, 34, 0.67) 36%,
+      rgba(22, 42, 34, 0.64) 46%,
+      rgba(22, 42, 34, 0.56) 52%,
+      rgba(22, 42, 34, 0.38) 57%,
+      rgba(22, 42, 34, 0.16) 61%,
+      rgba(22, 42, 34, 0) 65%
+    );
+}
+
+.hero-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 56px 44px;
+}
+
+.hero-eyebrow {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--latin);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 14px rgba(15, 28, 22, 0.42);
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.85);
+  flex: none;
 }
 
 .hero-title {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0 0 20px;
-}
-
-.hero-brand {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.1rem, 6.6vw, 4.9rem);
-  line-height: 1.05;
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 1.02;
   letter-spacing: -0.03em;
-  color: var(--forest);
-}
-
-.hero-brand-en {
-  padding-left: 6px;
-  font-family: var(--font-sans);
-  font-size: clamp(0.7rem, 1.4vw, 0.84rem);
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--coral-ink);
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(15, 28, 22, 0.45), 0 6px 30px rgba(15, 28, 22, 0.30);
 }
 
 .hero-tagline {
-  margin: 0 0 18px;
-  font-size: clamp(1.32rem, 2.6vw, 1.82rem);
-  font-weight: 800;
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
   line-height: 1.5;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  letter-spacing: -0.005em;
+  color: #FCFAF5;
+  text-shadow: 0 2px 14px rgba(15, 28, 22, 0.42);
 }
 
-.hero-tagline em {
-  font-style: normal;
-  color: var(--forest);
-  background: linear-gradient(transparent 68%, rgba(125, 184, 218, 0.42) 0);
-  padding: 0 2px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.hero-desc {
-  max-width: 33rem;
-  margin: 0 0 30px;
-  color: var(--muted);
-  font-size: 1.02rem;
-  line-height: 1.85;
-}
+/* ---------- Buttons (3등분 1줄) ---------- */
 
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+  width: 100%;
+  max-width: 500px;
 }
 
 .btn {
@@ -334,215 +356,109 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 20px;
-  border: 1px solid transparent;
+  height: 52px;
+  padding: 0 12px;
   border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 800;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .btn .icon {
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
 
-.btn-youtube {
-  background: var(--forest);
-  color: #FAF8F4;
-  box-shadow: 0 16px 28px -16px rgba(35, 70, 54, 0.75);
-}
-
-.btn-youtube:hover {
-  background: #2C5945;
-  transform: translateY(-2px);
-}
-
-.btn-tiktok {
-  background: var(--surface);
+.btn--primary {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
   color: var(--ink);
-  border-color: var(--line);
 }
 
-.btn-tiktok:hover {
-  transform: translateY(-2px);
-  border-color: rgba(30, 42, 36, 0.3);
-  box-shadow: 0 14px 26px -20px rgba(30, 42, 36, 0.5);
+.btn--primary:hover {
+  background: #F4EFE6;
+  border-color: #F4EFE6;
 }
 
-.btn-instagram {
-  background: var(--coral-soft);
-  color: #9C4634;
-  border-color: #F3D5CC;
+.btn--glass {
+  background: rgba(22, 42, 34, 0.30);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
 }
 
-.btn-instagram:hover {
-  background: #F9E1D9;
-  transform: translateY(-2px);
+.btn--glass:hover {
+  background: rgba(22, 42, 34, 0.42);
+  border-color: rgba(255, 255, 255, 0.8);
 }
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* ---------- Stats (3등분) ---------- */
 
 .hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(20px, 3vw, 42px);
-  margin: 34px 0 0;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--line);
+  margin: 26px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.30);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
 }
 
-.hero-stats div {
+.stat {
   display: flex;
   flex-direction: column-reverse;
-  gap: 3px;
-}
-
-.hero-stats dd {
+  align-items: flex-start;
   margin: 0;
-  color: var(--forest);
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.25;
 }
 
-.hero-stats dd strong {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 700;
+.stat-label {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 10px rgba(15, 28, 22, 0.35);
 }
 
-.hero-stats dt {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* Hero visual */
-
-.hero-visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 480px;
-  aspect-ratio: 1 / 1;
-  margin-inline: auto;
-  animation: rise 0.65s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.hero-blob {
-  position: absolute;
-  inset: 5%;
-  z-index: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #CFE6F4 0%, #7DB8DA 58%, #5EA3CB 100%);
-  transform: translate(7%, 5%);
-  box-shadow: 0 34px 60px -34px rgba(46, 108, 142, 0.7);
-}
-
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  top: 7%;
-  left: 3%;
-  z-index: 2;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 0 0 7px rgba(212, 107, 85, 0.16);
-}
-
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  right: 4%;
-  bottom: 12%;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 3px solid rgba(125, 184, 218, 0.6);
-}
-
-.hero-photo {
-  position: relative;
-  z-index: 3;
-  width: 85%;
-  aspect-ratio: 1 / 1;
+.stat-value {
   margin: 0;
-  border: 10px solid var(--surface);
-  border-radius: 50%;
-  overflow: hidden;
-  background: #E9E4DA;
-  box-shadow:
-    0 34px 66px -30px rgba(35, 70, 54, 0.5),
-    0 0 0 1px rgba(35, 70, 54, 0.06);
-}
-
-.hero-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-pill {
-  position: absolute;
-  top: 9%;
-  right: -2%;
-  z-index: 4;
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: var(--forest);
-  color: #FAF8F4;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: 0 16px 26px -16px rgba(35, 70, 54, 0.75);
-}
-
-.hero-pill span {
-  color: var(--sky);
-  margin-right: 4px;
-  font-size: 0.6rem;
-  vertical-align: 1px;
-}
-
-.photo-note {
-  position: absolute;
-  left: -3%;
-  bottom: 7%;
-  z-index: 4;
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 12px 18px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  line-height: 1.35;
-  box-shadow: 0 20px 36px -22px rgba(30, 42, 36, 0.4);
-}
-
-.photo-note-name {
+  align-items: baseline;
+  gap: 2px;
   font-family: var(--font-display);
-  font-size: 1.22rem;
-  font-weight: 700;
-  color: var(--forest);
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(15, 28, 22, 0.40);
 }
 
-.photo-note-sub {
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 600;
+.stat-value small {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 /* --------------------------------------------------------------------------
@@ -560,9 +476,10 @@ ul {
 .section-kicker {
   margin: 0 0 12px;
   color: var(--coral-ink);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-family: var(--font-latin);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
@@ -1208,20 +1125,17 @@ ul {
    Responsive
    -------------------------------------------------------------------------- */
 
+@media (max-width: 1024px) {
+  .hero-content {
+    padding: 0 44px 38px;
+  }
+
+  .hero-title {
+    font-size: 80px;
+  }
+}
+
 @media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .hero-copy {
-    max-width: 660px;
-  }
-
-  .hero-visual {
-    max-width: 420px;
-  }
-
   .playlist-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1239,7 +1153,106 @@ ul {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
+  .hero-stage {
+    min-height: calc(100svh - 68px);
+    padding: 10px;
+  }
+
+  .hero-card {
+    width: 100%;
+    height: calc(100svh - 68px - 20px);
+    max-height: none;
+    min-height: 560px;
+    border-radius: 28px;
+  }
+
+  /* 오름이 얼굴·눈이 맑은 위쪽에 오도록 살짝 왼쪽 기준 */
+  .hero-photo {
+    object-position: 47% 0%;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        to top,
+        rgba(22, 42, 34, 0.78) 0%,
+        rgba(22, 42, 34, 0.74) 18%,
+        rgba(22, 42, 34, 0.68) 30%,
+        rgba(22, 42, 34, 0.60) 38%,
+        rgba(22, 42, 34, 0.48) 45%,
+        rgba(22, 42, 34, 0.28) 51%,
+        rgba(22, 42, 34, 0.10) 56%,
+        rgba(22, 42, 34, 0) 60%
+      );
+  }
+
+  .hero-content {
+    padding: 0 22px 22px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 10px;
+    gap: 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.34em;
+  }
+
+  .hero-eyebrow::before {
+    width: 22px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-tagline {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .hero-actions {
+    margin-top: 18px;
+    gap: 6px;
+    max-width: none;
+  }
+
+  .btn {
+    height: 46px;
+    padding: 0 4px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .btn .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-stats {
+    margin-top: 20px;
+    padding-top: 13px;
+    gap: 6px;
+    max-width: none;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .stat-value small {
+    font-size: 11px;
+  }
+
+  .stat-label {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
   .social-grid,
   .shorts-grid {
     grid-template-columns: 1fr;
@@ -1255,25 +1268,12 @@ ul {
     height: 62px;
   }
 
-  .hero {
-    padding-top: 36px;
+  .hero-stage {
+    min-height: calc(100svh - 62px);
   }
 
-  .hero-visual {
-    max-width: 350px;
-  }
-
-  .hero-pill {
-    top: 5%;
-    right: 0;
-    padding: 8px 13px;
-    font-size: 0.73rem;
-  }
-
-  .photo-note {
-    left: 0;
-    bottom: 2%;
-    padding: 10px 15px;
+  .hero-card {
+    height: calc(100svh - 62px - 20px);
   }
 
   .playlist-grid {
@@ -1323,29 +1323,6 @@ ul {
 
   .site-nav a:not(.nav-cta) {
     display: none;
-  }
-
-  .eyebrow {
-    margin-bottom: 18px;
-    padding: 6px 12px;
-    font-size: 0.72rem;
-  }
-
-  .hero-actions {
-    gap: 8px;
-  }
-
-  .btn {
-    padding: 12px 17px;
-    font-size: 0.88rem;
-  }
-
-  .hero-stats {
-    gap: 20px;
-  }
-
-  .hero-stats dd strong {
-    font-size: 1.35rem;
   }
 
   .shorts-head h3 {

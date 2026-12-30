@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>꿈꾸는어른 | 매일 조금씩 건강하고, 다정하고, 똑똑해지는 하루</title>
   <meta name="description" content="꿈꾸는어른 — 건강 상식 · 생활 꿀팁 · 모란앵무 오름이의 힐링 영어 · 세계 고전을 한입에 읽는 한입고전(BiteBook)까지. 매일 조금씩 건강하고, 다정하고, 똑똑해지는 하루를 전해요.">
-  <meta name="theme-color" content="#FAF8F4">
+  <meta name="theme-color" content="#F7F1E7">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="꿈꾸는어른">
@@ -13,6 +13,9 @@
   <meta property="og:description" content="건강 상식 · 생활 꿀팁 · 오름이의 힐링 영어 · 세계 고전 읽기">
   <meta property="og:image" content="assets/oreumi-hero.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -36,59 +39,47 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>건강 상식 · 생활 꿀팁 · 오름이의 힐링 영어 · 세계 고전 읽기</p>
-          <h1 class="hero-title">
-            <span class="hero-brand">꿈꾸는어른</span>
-            <span class="hero-brand-en">Dreaming Adult</span>
-          </h1>
-          <p class="hero-tagline">매일 조금씩 <em>건강하고, 다정하고,<br>똑똑해지는</em> 하루</p>
-          <p class="hero-desc">
-            건강 상식과 생활 꿀팁은 한국어·영어 쇼츠로, 모란앵무 오름이의 하루는 한 문장 영어와 함께,
-            세계 고전은 짧은 네 문장으로 만나요. 꾸준히, 다정하게 전해드릴게요.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-youtube" href="https://www.youtube.com/channel/UCiz1s_zetXpiixAlcmb0dUw" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-              유튜브 채널
-            </a>
-            <a class="btn btn-tiktok" href="https://www.tiktok.com/@oreumi.lovebird" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2c.4 2.4 1.8 4 4 4.3v3.1c-1.5.1-2.8-.4-4-1.2v6.7c0 4.3-3.5 7.1-7.2 7.1-3.5 0-6.4-2.7-6.4-6.3 0-3.7 3.1-6.5 6.9-6.2v3.2c-1.9-.4-3.7.8-3.7 2.8 0 1.8 1.4 3.1 3.2 3.1 1.9 0 3.4-1.4 3.4-3.7V2h3.8Z"/></svg>
-              틱톡
-            </a>
-            <a class="btn btn-instagram" href="https://www.instagram.com/orumi.lovebird/" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-              인스타그램
-            </a>
-          </div>
-          <dl class="hero-stats">
-            <div>
-              <dt>유튜브 재생목록</dt>
-              <dd><strong>5</strong>개</dd>
-            </div>
-            <div>
-              <dt>한입고전 수록 고전</dt>
-              <dd><strong>31</strong>권</dd>
-            </div>
-            <div>
-              <dt>새 쇼츠 · 오름이 영상</dt>
-              <dd><strong>매일</strong></dd>
-            </div>
-          </dl>
-        </div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="hero-card">
+          <img class="hero-photo" src="assets/oreumi-hero.jpg" width="960" height="960" alt="파우치 위에 올라서서 고개를 갸웃하며 카메라를 바라보는 하얀 모란앵무 오름이">
+          <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-visual">
-          <div class="hero-blob" aria-hidden="true"></div>
-          <figure class="hero-photo">
-            <img src="assets/oreumi-hero.jpg" width="960" height="960" alt="파우치 위에 올라서서 고개를 갸웃하며 카메라를 바라보는 하얀 모란앵무 오름이">
-          </figure>
-          <p class="hero-pill"><span aria-hidden="true">●</span> 오름이의 하루 · 힐링 영어</p>
-          <figcaption class="photo-note">
-            <span class="photo-note-name">오름이</span>
-            <span class="photo-note-sub">꿈꾸는어른의 힐링 담당</span>
-          </figcaption>
+          <div class="hero-content">
+            <p class="hero-eyebrow">Dreaming Adult</p>
+            <h1 class="hero-title" id="hero-title">꿈꾸는어른</h1>
+            <p class="hero-tagline">매일 조금씩 건강하고, 다정하고, 똑똑해지는 하루</p>
+
+            <nav class="hero-actions" aria-label="꿈꾸는어른 채널">
+              <a class="btn btn--primary" href="https://www.youtube.com/channel/UCiz1s_zetXpiixAlcmb0dUw" target="_blank" rel="noopener noreferrer" aria-label="유튜브 채널 (새 창)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+                <span>유튜브</span>
+              </a>
+              <a class="btn btn--glass" href="https://www.tiktok.com/@oreumi.lovebird" target="_blank" rel="noopener noreferrer" aria-label="틱톡 (새 창)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2c.4 2.4 1.8 4 4 4.3v3.1c-1.5.1-2.8-.4-4-1.2v6.7c0 4.3-3.5 7.1-7.2 7.1-3.5 0-6.4-2.7-6.4-6.3 0-3.7 3.1-6.5 6.9-6.2v3.2c-1.9-.4-3.7.8-3.7 2.8 0 1.8 1.4 3.1 3.2 3.1 1.9 0 3.4-1.4 3.4-3.7V2h3.8Z"/></svg>
+                <span>틱톡</span>
+              </a>
+              <a class="btn btn--glass" href="https://www.instagram.com/orumi.lovebird/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 (새 창)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>인스타그램</span>
+              </a>
+            </nav>
+
+            <dl class="hero-stats">
+              <div class="stat">
+                <dt class="stat-label">재생목록</dt>
+                <dd class="stat-value">5<small>개</small></dd>
+              </div>
+              <div class="stat">
+                <dt class="stat-label">한입고전</dt>
+                <dd class="stat-value">31<small>권</small></dd>
+              </div>
+              <div class="stat">
+                <dt class="stat-label">업로드</dt>
+                <dd class="stat-value">매일</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
