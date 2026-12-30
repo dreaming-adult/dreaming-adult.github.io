@@ -424,16 +424,6 @@ ul {
   width: 100%;
 }
 
-.hero-playlists-label {
-  margin-right: 4px;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #F2F6F2;
-  text-shadow: 0 1px 10px rgba(15, 28, 22, 0.4);
-}
-
 .hero-playlists a {
   display: inline-flex;
   align-items: center;
@@ -1270,10 +1260,6 @@ ul {
     margin-top: 14px;
     padding-top: 11px;
     gap: 6px;
-  }
-
-  .hero-playlists-label {
-    font-size: 0.75rem;
   }
 
   .hero-playlists a {
