@@ -594,9 +594,17 @@ ul {
   flex-shrink: 0;
 }
 
-/* 마크 왼쪽 · '재생목록 보기' 오른쪽 (상단 행) */
+/* 마크 + 제목 왼쪽 · '재생목록 보기' 오른쪽 (상단 한 줄) */
 .playlist-top .playlist-link {
   margin-left: auto;
+  flex-shrink: 0;
+}
+
+.playlist-top h3 {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .playlist-mark svg {
