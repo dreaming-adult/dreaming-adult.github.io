@@ -736,7 +736,9 @@ ul {
 .playlist-card:hover .arrow,
 .social-card:hover .arrow,
 .short-card:hover .arrow,
-.text-link:hover .arrow {
+.text-link:hover .arrow,
+.store-badge:hover .arrow,
+.store-badge:focus-visible .arrow {
   transform: translateX(4px);
 }
 
@@ -971,11 +973,41 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 22px 14px 16px;
+  padding: 14px 14px 14px 16px;
   border-radius: 20px;
   background: #FAF8F4;
   color: var(--forest);
+  text-decoration: none;
   box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.store-badge:hover,
+.store-badge:focus-visible {
+  transform: translateY(-3px);
+  background: #FFFFFF;
+  box-shadow:
+    0 32px 54px -24px rgba(0, 0, 0, 0.68),
+    0 0 0 3px rgba(169, 211, 233, 0.5);
+}
+
+.store-go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #FAF8F4;
+  flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.store-badge:hover .store-go,
+.store-badge:focus-visible .store-go {
+  background: var(--coral);
+  transform: translateX(3px);
 }
 
 .store-icon {
