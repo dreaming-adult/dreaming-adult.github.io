@@ -1212,14 +1212,14 @@ ul {
     background:
       linear-gradient(
         to top,
-        rgba(22, 42, 34, 0.78) 0%,
-        rgba(22, 42, 34, 0.74) 18%,
-        rgba(22, 42, 34, 0.68) 30%,
-        rgba(22, 42, 34, 0.60) 38%,
-        rgba(22, 42, 34, 0.48) 45%,
-        rgba(22, 42, 34, 0.28) 51%,
-        rgba(22, 42, 34, 0.10) 56%,
-        rgba(22, 42, 34, 0) 60%
+        rgba(22, 42, 34, 0.80) 0%,
+        rgba(22, 42, 34, 0.77) 24%,
+        rgba(22, 42, 34, 0.70) 38%,
+        rgba(22, 42, 34, 0.58) 48%,
+        rgba(22, 42, 34, 0.44) 56%,
+        rgba(22, 42, 34, 0.26) 62%,
+        rgba(22, 42, 34, 0.10) 66%,
+        rgba(22, 42, 34, 0) 69%
       );
   }
 
@@ -1276,17 +1276,17 @@ ul {
   }
 
   .hero-playlists-label {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   .hero-playlists a {
-    padding: 5px 10px;
+    padding: 7px 11px;
     font-size: 0.75rem;
     gap: 4px;
   }
 
   .hero-playlists .hero-community {
-    padding: 5px 10px 5px 9px;
+    padding: 7px 11px 7px 10px;
   }
 
   .hero-community .icon,
